@@ -1,0 +1,176 @@
+{
+  "selected_features": [
+    "URL_of_Anchor",
+    "SSLfinal_State",
+    "Links_in_tags",
+    "Request_URL",
+    "SFH",
+    "Prefix_Suffix",
+    "having_Sub_Domain",
+    "Links_pointing_to_page",
+    "web_traffic",
+    "having_IP_Address",
+    "Shortining_Service",
+    "HTTPS_token",
+    "Abnormal_URL",
+    "Google_Index",
+    "DNSRecord",
+    "popUpWidnow",
+    "Domain_registeration_length",
+    "Redirect",
+    "age_of_domain",
+    "Page_Rank"
+  ],
+  "ranking": [
+    {
+      "feature": "URL_of_Anchor",
+      "importance": 1.0,
+      "method": "shap+lime"
+    },
+    {
+      "feature": "SSLfinal_State",
+      "importance": 0.9498652044077154,
+      "method": "shap+lime"
+    },
+    {
+      "feature": "Links_in_tags",
+      "importance": 0.1870783099586137,
+      "method": "shap+lime"
+    },
+    {
+      "feature": "Request_URL",
+      "importance": 0.1788888384039594,
+      "method": "shap+lime"
+    },
+    {
+      "feature": "SFH",
+      "importance": 0.16626186924628772,
+      "method": "shap+lime"
+    },
+    {
+      "feature": "Prefix_Suffix",
+      "importance": 0.1647371725933528,
+      "method": "shap+lime"
+    },
+    {
+      "feature": "having_Sub_Domain",
+      "importance": 0.15593967972029454,
+      "method": "shap+lime"
+    },
+    {
+      "feature": "Links_pointing_to_page",
+      "importance": 0.1414069941363927,
+      "method": "shap+lime"
+    },
+    {
+      "feature": "web_traffic",
+      "importance": 0.1333284607835289,
+      "method": "shap+lime"
+    },
+    {
+      "feature": "having_IP_Address",
+      "importance": 0.12053775852511822,
+      "method": "shap+lime"
+    },
+    {
+      "feature": "Shortining_Service",
+      "importance": 0.09200008599140932,
+      "method": "shap+lime"
+    },
+    {
+      "feature": "HTTPS_token",
+      "importance": 0.06378004976864844,
+      "method": "shap+lime"
+    },
+    {
+      "feature": "Abnormal_URL",
+      "importance": 0.06103541076077764,
+      "method": "shap+lime"
+    },
+    {
+      "feature": "Google_Index",
+      "importance": 0.05607521481730112,
+      "method": "shap+lime"
+    },
+    {
+      "feature": "DNSRecord",
+      "importance": 0.05572852182541022,
+      "method": "shap+lime"
+    },
+    {
+      "feature": "popUpWidnow",
+      "importance": 0.054516533574256364,
+      "method": "shap+lime"
+    },
+    {
+      "feature": "Domain_registeration_length",
+      "importance": 0.05214583271550017,
+      "method": "shap+lime"
+    },
+    {
+      "feature": "Redirect",
+      "importance": 0.05183316914081418,
+      "method": "shap+lime"
+    },
+    {
+      "feature": "age_of_domain",
+      "importance": 0.0454640765530931,
+      "method": "shap+lime"
+    },
+    {
+      "feature": "Page_Rank",
+      "importance": 0.040494126752235224,
+      "method": "shap+lime"
+    },
+    {
+      "feature": "double_slash_redirecting",
+      "importance": 0.038542237158597975,
+      "method": "shap+lime"
+    },
+    {
+      "feature": "Favicon",
+      "importance": 0.036303661413199,
+      "method": "shap+lime"
+    },
+    {
+      "feature": "URL_Length",
+      "importance": 0.03622353847899665,
+      "method": "shap+lime"
+    },
+    {
+      "feature": "Submitting_to_email",
+      "importance": 0.03154727901537374,
+      "method": "shap+lime"
+    },
+    {
+      "feature": "Iframe",
+      "importance": 0.03062372252713934,
+      "method": "shap+lime"
+    },
+    {
+      "feature": "Statistical_report",
+      "importance": 0.030622140897914485,
+      "method": "shap+lime"
+    },
+    {
+      "feature": "RightClick",
+      "importance": 0.030508819862665258,
+      "method": "shap+lime"
+    },
+    {
+      "feature": "having_At_Symbol",
+      "importance": 0.027744442936417067,
+      "method": "shap+lime"
+    },
+    {
+      "feature": "port",
+      "importance": 0.026049069254005745,
+      "method": "shap+lime"
+    },
+    {
+      "feature": "on_mouseover",
+      "importance": 0.02339876513201705,
+      "method": "shap+lime"
+    }
+  ]
+}

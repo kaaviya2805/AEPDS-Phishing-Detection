@@ -1,0 +1,26 @@
+# Core data / ML
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.3
+xgboost>=2.0
+joblib>=1.3
+
+# Explainability
+shap>=0.44
+lime>=0.2.0.1
+matplotlib>=3.7
+lightgbm>=4.1  # optional 5th base learner in train_stacking.py
+
+# API
+flask>=3.0
+flask-cors>=4.0
+
+# Live URL feature extraction
+requests>=2.31
+beautifulsoup4>=4.12
+python-whois>=0.9.4
+dnspython>=2.4
+tldextract>=5.1
+
+# Notebook (Colab already has these, listed for local Jupyter use)
+ipykernel>=6.25
