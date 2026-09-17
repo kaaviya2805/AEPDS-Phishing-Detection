@@ -123,4 +123,6 @@ python app.py
 
 ## Author
 
-Kaaviya M. B.
+Kaaviya M B
+Gobika G
+Nandikolla Harshith
