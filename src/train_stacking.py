@@ -1,5 +1,6 @@
 """
-AMMDS - Stacking ensemble (meta-learner over diverse base classifiers).
+AEPDS
+ - Stacking ensemble (meta-learner over diverse base classifiers).
 
 Goes beyond the simple XGBoost+RandomForest soft-voting blend in
 train_ensemble.py. That blend barely helped (alpha=0.95, meaning the
@@ -30,7 +31,7 @@ combine their predicted probabilities, trained on OUT-OF-FOLD predictions
 meta-learner never sees a base learner's prediction on data that base
 learner was trained on. No leakage into the meta level.
 
-Run AFTER src/train.py has produced models/ammds_model.joblib (we reuse
+Run AFTER src/train.py has produced modelsaepds/_model.joblib (we reuse
 its PSO-tuned XGBoost hyperparameters as one of the base learners):
 
     python -m src.train_stacking
@@ -56,7 +57,7 @@ from xgboost import XGBClassifier
 from . import config, preprocessing
 from .train_ensemble import tune_random_forest
 
-STACKING_MODEL_PATH = config.MODEL_PATH.replace("ammds_model.joblib", "ammds_stacking_model.joblib")
+STACKING_MODEL_PATH = config.MODEL_PATH.replace("aepds_model.joblib", "aepds_stacking_model.joblib")
 
 
 def tune_lightgbm(X_train, y_train, cv_folds: int = config.CV_FOLDS):
@@ -119,12 +120,15 @@ def train_stacking(use_lightgbm: bool = True):
     best_params = saved["best_params"]
 
     df = preprocessing.clean(preprocessing.load_raw())
+    X = df[config.ALL_FEATURES]
+    y = df["label"]
+
+    print("X shape:", X.shape)
+    print("\nClass distribution:")
+    print(y.value_counts())
     X_train, X_test, y_train, y_test = preprocessing.get_train_test_split(df)
     X_train = X_train[selected_features]
     X_test = X_test[selected_features]
-
-    print("[stacking] tuning the RandomForest base learner...")
-    rf_model = tune_random_forest(X_train, y_train)
 
     lgbm_model = None
     if use_lightgbm:

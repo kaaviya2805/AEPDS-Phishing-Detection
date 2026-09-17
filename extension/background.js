@@ -1,4 +1,4 @@
-// AMMDS background service worker (MV3).
+// AEPDS background service worker (MV3).
 // Watches navigation, calls the local Flask API, caches the result per-tab,
 // and sets a colored badge (✓ green = legitimate, ! red = phishing).
 
@@ -30,7 +30,7 @@ async function checkUrl(tabId, url) {
     }
   } catch (err) {
     // API likely not running -- fail silently, badge stays blank.
-    resultsByTab[tabId] = { error: "AMMDS API unreachable. Is `python -m api.app` running?" };
+    resultsByTab[tabId] = { error: "AEPDS API unreachable. Is `python -m api.app` running?" };
     chrome.action.setBadgeText({ text: "", tabId });
   }
 }

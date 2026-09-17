@@ -1,5 +1,5 @@
 """
-AMMDS - Preprocessing.
+AEPDS - Preprocessing.
 
 Loads the phishing dataset CSV (87-feature Hannousse & Yahiouche dataset),
 fixes label semantics so '1' always means phishing, drops duplicate

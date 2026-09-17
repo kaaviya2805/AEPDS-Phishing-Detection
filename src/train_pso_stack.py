@@ -1,7 +1,7 @@
 """
-AMMDS - PSO-Optimized Heterogeneous Ensemble (with engineered trust features).
+AEPDS - PSO-Optimized Heterogeneous Ensemble (with engineered trust features).
 
-This is the proposed "new model" for AMMDS, going beyond train_stacking.py
+This is the proposed "new model" for AEPDS, going beyond train_stacking.py
 in two concrete ways:
 
 1. Three engineered features are added, built ONLY from the existing 30
@@ -24,7 +24,7 @@ The weight search uses OUT-OF-FOLD base-learner predictions (via
 cross_val_predict), so PSO never sees a base learner's prediction on data
 that base learner was trained on -- no leakage into the weight search.
 
-Run AFTER src/train.py has produced models/ammds_model.joblib (its tuned
+Run AFTER src/train.py has produced models/aepds_model.joblib (its tuned
 XGBoost hyperparameters are reused as one of the four base learners):
 
     python -m src.train_pso_stack
@@ -54,7 +54,7 @@ from . import config, preprocessing
 from .pso import ParticleSwarmOptimizer
 from .train_ensemble import tune_random_forest
 
-PSO_STACK_MODEL_PATH = config.MODEL_PATH.replace("ammds_model.joblib", "ammds_pso_stack_model.joblib")
+PSO_STACK_MODEL_PATH = config.MODEL_PATH.replace("aepds_model.joblib", "aepds_pso_stack_model.joblib")
 
 TRUST_COLS = ["SSLfinal_State", "Domain_registeration_length", "age_of_domain", "DNSRecord"]
 SUSPICIOUS_COLS = ["having_IP_Address", "Shortining_Service", "having_At_Symbol",
@@ -65,7 +65,7 @@ CONSISTENCY_COLS = ["URL_of_Anchor", "Links_in_tags", "Request_URL", "SFH"]
 def add_engineered_features(X: pd.DataFrame) -> pd.DataFrame:
     """Adds trust_score, suspicious_score, link_consistency_score -- built
     purely from columns already in X, so this is safe to call on any
-    DataFrame that has the standard 30 AMMDS feature columns."""
+    DataFrame that has the standard 30 AEPDS feature columns."""
     X = X.copy()
     X["trust_score"] = X[[c for c in TRUST_COLS if c in X.columns]].sum(axis=1)
     X["suspicious_score"] = X[[c for c in SUSPICIOUS_COLS if c in X.columns]].sum(axis=1)

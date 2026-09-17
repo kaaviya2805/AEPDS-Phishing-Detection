@@ -51,12 +51,12 @@ points.
 | CNN + SVM + GWO | 99.18 | 99.10 | 99.20 | 99.10 |
 | LWPD + Browser Extension | 99.70 | 99.50 | 99.80 | 99.60 |
 | CNN + SVM + ABAT | 99.90 | 100.00 | 99.80 | 99.90 |
-| **AMMDS (stacked, this work)** | **95.56** | **97.10** | **94.21** | **95.63** |
+| **AEPDS (stacked, this work)** | **95.56** | **97.10** | **94.21** | **95.63** |
 
-AMMDS sits above the comparable PSO/metaheuristic-tuned baseline
+AEPDS sits above the comparable PSO/metaheuristic-tuned baseline
 (XGBoost + Bat Algorithm, 94.20 F1), but below the SHAP/LIME and
 deep-learning entries. Section 5.3 examines why, and why this gap likely
-overstates AMMDS's actual disadvantage.
+overstates AEPDS's actual disadvantage.
 
 ## 5.3 Discussion
 
@@ -89,7 +89,7 @@ training-set row to leak across folds within that search step, despite
 the final train/test boundary itself being clean.
 
 This result is consistent with, and offers a plausible explanation for,
-part of the gap between AMMDS and the higher-scoring entries in Table
+part of the gap between AEPDS and the higher-scoring entries in Table
 5.2: methodologies that do not explicitly control for this dataset's
 substantial duplication (2,637 of 5,849 unique patterns repeat, up to 25
 times each) are likely to report inflated performance for the same
@@ -136,7 +136,7 @@ trust or act on a warning, not only a label.
 ## 5.4 Conclusion
 
 The evaluation establishes a robust, leakage-free F1 of approximately
-95.6% for AMMDS, corroborated across six independent training
+95.6% for AEPDS, corroborated across six independent training
 configurations rather than a single favorable run. While this trails
 several literature benchmarks, Section 5.3.2 provides direct, quantified
 evidence that duplicate-record leakage inflates reported performance on
@@ -144,6 +144,6 @@ this dataset by several points when not explicitly controlled for, and
 Section 5.3.3 identifies the remaining gap as attributable to input
 modality (visual/textual features absent from this dataset) rather than
 model selection or tuning. Combined with its explainability layer
-(Section 5.3.4), AMMDS's reported performance reflects a methodologically
+(Section 5.3.4), AEPDS's reported performance reflects a methodologically
 conservative, generalization-focused evaluation rather than a
 performance shortfall.

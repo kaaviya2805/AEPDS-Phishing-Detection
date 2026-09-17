@@ -1,5 +1,5 @@
 """
-AMMDS - Flask API.
+AEPDS - Flask API.
 
 Serves the trained PSO-XGBoost model so the browser extension (or anything
 else) can ask "is this URL phishing?" in real time.

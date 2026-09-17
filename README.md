@@ -1,44 +1,126 @@
-# AMMDS - Adaptive Multi-Modal Detection System for Phishing Websites
+# Adaptive Explainable Phishing Detection System (AEPDS)
 
-## 📌 Overview
-AMMDS is a machine learning system that detects phishing websites using
-a combination of PSO (Particle Swarm Optimization)-tuned XGBoost and
-stacking ensemble models. Built as part of my final-year internship project.
+## Overview
 
-## 🎯 Objective
-To accurately classify websites as phishing or legitimate using
-lightweight, explainable URL and page-based features — deployable
-as a real-time browser extension.
+Adaptive Explainable Phishing Detection System (AEPDS) is a machine learning-based solution for detecting phishing websites using an ensemble learning approach combined with explainable AI techniques. The system classifies websites as phishing or legitimate and provides interpretable explanations for each prediction using SHAP and LIME.
 
-## 🧠 Key Features
-- Dataset: UCI Phishing Websites Dataset (30 features)
-- Model: PSO-optimized XGBoost + 4-model stacking ensemble
-- Best F1 Score: ~95.6%
-- Flask REST API for real-time predictions
-- Chrome Extension (Manifest V3) for live phishing detection while browsing
+The project also includes a Flask REST API and a Chrome browser extension for real-time phishing detection.
 
-## 🛠️ Tech Stack
-- Python, scikit-learn, XGBoost
-- Flask (API)
-- JavaScript (Chrome Extension)
-- Google Colab (model training/experimentation)
+---
 
-## 📂 Project Structure
-├── preprocessing/        # Data cleaning & feature engineering
-├── models/                # Training scripts (PSO, stacking, XGBoost)
-├── flask_api/             # REST API for serving predictions
-├── chrome_extension/      # Browser extension (MV3)
-└── notebooks/             # Colab notebooks for experiments
+## Features
 
-## 🚀 How It Works
-1. URL/page features are extracted (30 features from UCI dataset schema)
-2. Features are passed through the trained stacking ensemble
-3. Model returns a phishing/legitimate prediction with confidence score
-4. Chrome extension displays a real-time warning if phishing is detected
+- Ensemble machine learning model for phishing website detection
+- Explainable AI using SHAP and LIME
+- Flask REST API for prediction
+- Chrome browser extension for real-time analysis
+- Data preprocessing and feature engineering
+- Hyperparameter optimization
+- Threshold tuning for improved classification performance
+- Statistical evaluation and model comparison
 
-## 📊 Results
-- Achieved a best honest F1 score of ~95.6% via 4-model stacking ensemble
-- Evaluated multiple approaches (single models, PSO-tuned XGBoost, stacking)
+---
 
-## 👩‍💻 Author
-Kaaviya — Final Year B.Tech CSE Student
+## Technologies Used
+
+- Python
+- Scikit-learn
+- XGBoost
+- Random Forest
+- ExtraTrees
+- Logistic Regression
+- SHAP
+- LIME
+- Flask
+- Pandas
+- NumPy
+- Matplotlib
+
+---
+
+## Project Structure
+
+```
+AEPDS-Phishing-Detection/
+│
+├── data/
+├── models/
+├── src/
+├── extension/
+├── app.py
+├── requirements.txt
+├── README.md
+└── LICENSE
+```
+
+---
+
+## Workflow
+
+1. Load and preprocess the phishing dataset
+2. Train ensemble machine learning models
+3. Optimize model parameters
+4. Generate explainability using SHAP and LIME
+5. Deploy the model through a Flask API
+6. Perform real-time website detection using the Chrome extension
+
+---
+
+## Explainable AI
+
+The prediction results are interpreted using:
+
+- SHAP (SHapley Additive exPlanations)
+- LIME (Local Interpretable Model-Agnostic Explanations)
+
+These techniques improve transparency by explaining the contribution of each feature to the model's predictions.
+
+---
+
+## Browser Extension
+
+The Chrome extension communicates with the Flask API to classify websites in real time and display phishing detection results to users.
+
+---
+
+## Installation
+
+Clone the repository
+
+```bash
+git clone https://github.com/<YOUR_USERNAME>/AEPDS-Phishing-Detection.git
+```
+
+Move into the project directory
+
+```bash
+cd AEPDS-Phishing-Detection
+```
+
+Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+Run the Flask application
+
+```bash
+python app.py
+```
+
+---
+
+## Future Improvements
+
+- Deep learning-based phishing detection
+- Online model updates
+- Cloud deployment
+- Mobile application support
+- Expanded browser compatibility
+
+---
+
+## Author
+
+Kaaviya M. B.

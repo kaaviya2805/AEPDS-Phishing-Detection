@@ -1,6 +1,51 @@
+# Python
 __pycache__/
-*.__pyc
-.env
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
 venv/
-models/ammds_pso_stack_model.joblib
-models/ammds_stacking_model.joblib
+env/
+
+# Environment / secrets
+.env
+.env.*
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Trained model files
+models/*.joblib
+models/*.pkl
+models/*.pickle
+
+# Experimental result files
+models/*.json
+models/*.csv
+
+# Generated plots / figures
+models/*.png
+models/*.jpg
+models/*.jpeg
+
+# Local datasets
+data/*.csv
+data/*.xlsx
+data/*.zip
+
+# Temporary / experimental files
+*.tmp
+*.log
+
+# Old model backup
+models_top20_backup/
+
+# Root-level experimental outputs
+browser_benchmark_results.csv
+confusion_matrix_threshold_tuned.png
+shap_legit_example.png
+shap_phishing_example.png

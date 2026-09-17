@@ -1,5 +1,5 @@
 """
-AMMDS - Live feature extractor.
+AEPDS - Live feature extractor.
 
 Computes the same 30 features the model was trained on, but from a LIVE
 url instead of the static dataset. This is what makes the browser
@@ -33,7 +33,7 @@ from bs4 import BeautifulSoup
 from . import config
 
 REQUEST_TIMEOUT = 8
-USER_AGENT = "Mozilla/5.0 (AMMDS-FeatureExtractor/1.0)"
+USER_AGENT = "Mozilla/5.0 (AEPDS-FeatureExtractor/1.0)"
 
 SHORTENER_DOMAINS = {
     "bit.ly", "tinyurl.com", "goo.gl", "t.co", "ow.ly", "is.gd", "buff.ly",

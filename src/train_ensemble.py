@@ -1,13 +1,13 @@
 """
-AMMDS - Ensemble training (XGBoost + RandomForest, soft voting).
+AEPDS - Ensemble training (XGBoost + RandomForest, soft voting).
 
-Builds on the already PSO-tuned XGBoost model (loaded from models/ammds_model.joblib)
+Builds on the already PSO-tuned XGBoost model (loaded from models/aepds_model.joblib)
 and blends it with a separately-tuned RandomForest by averaging predicted
 probabilities. The blend weight is chosen using OUT-OF-FOLD cross-validation
 on the training set only, so the test set stays untouched until evaluate.py
 actually scores it.
 
-Run this AFTER src/train.py has already produced models/ammds_model.joblib:
+Run this AFTER src/train.py has already produced models/aepds_model.joblib:
 
     python -m src.train_ensemble
 
@@ -31,7 +31,7 @@ from xgboost import XGBClassifier
 
 from . import config, preprocessing
 
-ENSEMBLE_MODEL_PATH = config.MODEL_PATH.replace("ammds_model.joblib", "ammds_ensemble_model.joblib")
+ENSEMBLE_MODEL_PATH = config.MODEL_PATH.replace("aepds_model.joblib", "aepds_ensemble_model.joblib")
 
 
 def tune_random_forest(X_train, y_train, cv_folds: int = config.CV_FOLDS) -> RandomForestClassifier:

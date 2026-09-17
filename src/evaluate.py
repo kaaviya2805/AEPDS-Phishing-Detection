@@ -1,5 +1,5 @@
 """
-AMMDS - Evaluation.
+AEPDS - Evaluation.
 
 Computes Accuracy / Precision / Recall / F1 / False-Positive-Rate on the
 held-out test set, and prints the literature comparison table from the
@@ -68,18 +68,18 @@ def evaluate(model, X_test: pd.DataFrame, y_test: pd.Series) -> dict:
     return metrics
 
 
-def print_comparison_table(ammds_metrics: dict):
+def print_comparison_table(aepds_metrics: dict):
     rows = LITERATURE_COMPARISON + [{
-        "model": "AMMDS (PSO-XGBoost) -- this run",
-        "accuracy": round(ammds_metrics["accuracy"], 2),
-        "precision": round(ammds_metrics["precision"], 2),
-        "recall": round(ammds_metrics["recall"], 2),
-        "f1": round(ammds_metrics["f1"], 2),
+        "model": "AEPDS (PSO-XGBoost) -- this run",
+        "accuracy": round(aepds_metrics["accuracy"], 2),
+        "precision": round(aepds_metrics["precision"], 2),
+        "recall": round(aepds_metrics["recall"], 2),
+        "f1": round(aepds_metrics["f1"], 2),
     }]
-    if "threshold_tuned" in ammds_metrics:
-        t = ammds_metrics["threshold_tuned"]
+    if "threshold_tuned" in aepds_metrics:
+        t = aepds_metrics["threshold_tuned"]
         rows.append({
-            "model": f"AMMDS -- threshold-tuned (t={t['threshold']})",
+            "model": f"AEPDS -- threshold-tuned (t={t['threshold']})",
             "accuracy": round(t["accuracy"], 2),
             "precision": round(t["precision"], 2),
             "recall": round(t["recall"], 2),
@@ -116,7 +116,7 @@ def run(model_path: str = config.MODEL_PATH, group_split: bool = False, feature_
 
 if __name__ == "__main__":
     import argparse
-    parser = argparse.ArgumentParser(description="Evaluate the AMMDS model on the held-out test set")
+    parser = argparse.ArgumentParser(description="Evaluate the AEPDS model on the held-out test set")
     parser.add_argument("--ensemble", action="store_true",
                          help="evaluate the XGBoost+RandomForest soft-voting ensemble "
                               "(from src/train_ensemble.py) instead of the single PSO-XGBoost model")

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "AMMDS Phishing Detector",
+  "name": "AEPDS Phishing Detector",
   "version": "1.0.0",
-  "description": "Real-time, explainable phishing detection powered by AMMDS (PSO-XGBoost).",
+  "description": "Real-time, explainable phishing detection powered by AEPDS (PSO-XGBoost).",
   "permissions": ["tabs", "activeTab", "storage"],
   "host_permissions": ["<all_urls>"],
   "background": {

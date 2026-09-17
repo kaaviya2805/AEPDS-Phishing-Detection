@@ -1,5 +1,5 @@
 """
-AMMDS - Single-URL prediction CLI.
+AEPDS - Single-URL prediction CLI.
 
     python -m src.predict https://example.com
 
@@ -23,7 +23,7 @@ def predict_url(url: str) -> dict:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="AMMDS single-URL prediction")
+    parser = argparse.ArgumentParser(description="AEPDS single-URL prediction")
     parser.add_argument("url")
     args = parser.parse_args()
 

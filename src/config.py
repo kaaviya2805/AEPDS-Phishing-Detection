@@ -1,5 +1,5 @@
 """
-AMMDS - Central configuration.
+AEPDS - Central configuration.
 
 Holds file paths, the dataset's feature schema, and the PSO / XGBoost
 search-space settings used by training. Keeping these in one place means
@@ -15,9 +15,10 @@ import os
 # ---------------------------------------------------------------------------
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_PATH = os.path.join(ROOT_DIR, "data", "phishing_data.csv")
+MENDELEY_DATA_PATH = os.path.join(ROOT_DIR, "data", "mendeley_phishing.csv")
 MODELS_DIR = os.path.join(ROOT_DIR, "models")
 
-MODEL_PATH = os.path.join(MODELS_DIR, "ammds_model.joblib")
+MODEL_PATH = os.path.join(MODELS_DIR, "aepds_model.joblib")
 SELECTED_FEATURES_PATH = os.path.join(MODELS_DIR, "selected_features.json")
 METRICS_PATH = os.path.join(MODELS_DIR, "evaluation_report.json")
 PSO_HISTORY_PATH = os.path.join(MODELS_DIR, "pso_history.json")

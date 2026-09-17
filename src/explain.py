@@ -1,5 +1,5 @@
 """
-AMMDS - Explainability layer.
+AEPDS - Explainability layer.
 
 Two things:
   1. global_summary()   -> SHAP summary plot across the whole test set

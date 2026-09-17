@@ -1,5 +1,5 @@
 """
-AMMDS - Feature Selection (the "SLA-FS" step).
+AEPDS - Feature Selection (the "SLA-FS" step).
 
 Trains a quick baseline XGBoost model on ALL available features, then
 ranks features by combining:

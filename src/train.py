@@ -1,5 +1,5 @@
 """
-AMMDS - Training pipeline.
+AEPDS - Training pipeline.
 
     python -m src.train                 # full PSO search (30 particles x 100 iters)
     python -m src.train --quick         # fast smoke-test (8 particles x 6 iters)

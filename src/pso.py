@@ -1,5 +1,5 @@
 """
-AMMDS - Particle Swarm Optimization.
+AEPDS - Particle Swarm Optimization.
 
 A small, dependency-free PSO implementation used to tune XGBoost
 hyperparameters. Each particle is a point in the continuous hyperparameter
