@@ -123,6 +123,6 @@ python app.py
 
 ## Author
 
-Kaaviya M B
-Gobika G
+Kaaviya M B<br>
+Gobika G<br>
 Nandikolla Harshith
