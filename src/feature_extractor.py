@@ -24,7 +24,8 @@ dnspython, tldextract.
 import re
 import socket
 import ssl
-from datetime import datetime
+from datetime import datetime, timezone
+import time
 from urllib.parse import urlparse
 
 import requests
@@ -144,38 +145,104 @@ def f_SSLfinal_State(url, full_domain):
         return -1
 
 
-def f_Domain_registeration_length(registered_domain):
+_WHOIS_CACHE = {}
+
+
+def _whois_lookup(domain, ok_ttl=86400, fail_ttl=60):
+    """Perform and cache WHOIS lookup with one retry."""
+
+    now = time.time()
+    hit = _WHOIS_CACHE.get(domain)
+
+    if hit:
+        ts, rec = hit
+
+        if now - ts < (fail_ttl if isinstance(rec, Exception) else ok_ttl):
+            if isinstance(rec, Exception):
+                raise rec
+            return rec
+
     import whois
-    w = whois.whois(registered_domain)
-    expiry = w.expiration_date
-    if isinstance(expiry, list):
-        expiry = expiry[0]
+
+    rec, last = None, None
+
+    for _ in range(2):
+        try:
+            rec = whois.whois(domain)
+            break
+        except Exception as e:
+            last = e
+            time.sleep(1.0)
+
+    if len(_WHOIS_CACHE) > 5000:
+        _WHOIS_CACHE.clear()
+
+    _WHOIS_CACHE[domain] = (
+        now,
+        rec if rec is not None else last
+    )
+
+    if rec is None:
+        raise last
+
+    return rec
+
+
+def _as_naive_dt(value):
+    """Convert WHOIS dates into timezone-naive UTC datetime."""
+
+    if isinstance(value, (list, tuple)):
+        value = next((v for v in value if v), None)
+
+    if value is None:
+        return None
+
+    if isinstance(value, str):
+        from dateutil import parser as _dp
+        value = _dp.parse(value)
+
+    if getattr(value, "tzinfo", None) is not None:
+        value = value.astimezone(timezone.utc).replace(tzinfo=None)
+
+    return value
+
+
+def _now_naive_utc():
+    return datetime.now(timezone.utc).replace(tzinfo=None)
+
+
+def f_Domain_registeration_length(registered_domain):
+
+    expiry = _as_naive_dt(
+        _whois_lookup(registered_domain).expiration_date
+    )
+
     if expiry is None:
         return -1
-    days_left = (expiry - datetime.now()).days
-    return 1 if days_left > 365 else -1
+
+    return 1 if (expiry - _now_naive_utc()).days > 365 else -1
 
 
 def f_age_of_domain(registered_domain):
-    import whois
-    w = whois.whois(registered_domain)
-    created = w.creation_date
-    if isinstance(created, list):
-        created = created[0]
+
+    created = _as_naive_dt(
+        _whois_lookup(registered_domain).creation_date
+    )
+
     if created is None:
         return -1
-    age_days = (datetime.now() - created).days
-    return 1 if age_days >= 180 else -1
+
+    return 1 if (_now_naive_utc() - created).days >= 180 else -1
 
 
 def f_Abnormal_URL(registered_domain, full_domain):
-    import whois
-    w = whois.whois(registered_domain)
-    whois_domain = (w.domain_name or "")
-    if isinstance(whois_domain, list):
-        whois_domain = whois_domain[0] if whois_domain else ""
-    return 1 if whois_domain and registered_domain.lower() in str(whois_domain).lower() else -1
 
+    name = _whois_lookup(registered_domain).domain_name or ""
+
+    if isinstance(name, list):
+        name = name[0] if name else ""
+
+    return 1 if name and registered_domain.lower() in str(name).lower() else -1
 
 def f_DNSRecord(registered_domain):
     import dns.resolver

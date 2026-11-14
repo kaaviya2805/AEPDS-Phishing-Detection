@@ -16,7 +16,9 @@ import random
 import numpy as np
 import joblib
 import os
+import json
 import seaborn as sns
+from sklearn.model_selection import train_test_split
 from sklearn.ensemble import (
     RandomForestClassifier,
     ExtraTreesClassifier,
@@ -70,6 +72,13 @@ def train_stacking_verified():
     # Same train/test split used in the paper
     # -------------------------------------------------------
     X_train, X_test, y_train, y_test = preprocessing.get_train_test_split(df)
+    X_train_fit, X_val, y_train_fit, y_val = train_test_split(
+        X_train,
+        y_train,
+        test_size=0.20,
+        random_state=SEED,
+        stratify=y_train
+    )
 
     print("\nTraining samples :", len(X_train))
     print("Testing samples  :", len(X_test))
@@ -122,43 +131,63 @@ def train_stacking_verified():
         n_jobs=-1,
     )
 
-    stack.fit(X_train, y_train)
-    from sklearn.metrics import f1_score, precision_score, recall_score, accuracy_score, confusion_matrix
+    stack.fit(X_train_fit, y_train_fit)
+    from sklearn.metrics import (
+        f1_score, precision_score, recall_score,
+        accuracy_score, confusion_matrix
+    )
 
-    POS_LABEL = 0  # 0 = Phishing, confirmed from class distribution
+    # Correct mapping: 0 = Legitimate, 1 = Phishing
+    POS_LABEL = 1
 
-    # ---- Corrected threshold search ----
-    y_proba_phishing = stack.predict_proba(X_test)[:, 0]  # probability of PHISHING (class 0)
+    # Select threshold using validation data only
+    y_proba_val = stack.predict_proba(X_val)[:, 1]
 
-    thresholds = np.arange(0.30, 0.701, 0.001)
-    best_threshold = 0.50
+    thresholds = np.arange(0.10, 0.901, 0.001)
+    best_threshold = 0.5
     best_f1 = -1
 
     for t in thresholds:
-        y_pred_t = np.where(y_proba_phishing >= t, 0, 1)  # if prob(phishing) >= t, predict phishing(0)
-        score = f1_score(y_test, y_pred_t, pos_label=POS_LABEL)
+        pred_val = (y_proba_val >= t).astype(int)
+
+        score = f1_score(
+            y_val,
+            pred_val,
+            pos_label=POS_LABEL,
+            zero_division=0
+        )
+
         if score > best_f1:
             best_f1 = score
             best_threshold = t
 
-    print("Best threshold (for phishing detection):", round(best_threshold, 3))
-    print("Best F1 (phishing as positive class):", round(best_f1*100, 2), "%")
+    print("\nVALIDATION THRESHOLD RESULTS")
+    print("Best threshold:", round(best_threshold, 3))
+    print("Validation F1:", round(best_f1 * 100, 2), "%")
 
-    # ---- Sanity check: does default behavior match at threshold where proba(phishing)>=0.5 means predict phishing ----
-    y_pred_default = stack.predict(X_test)
-    y_pred_check = np.where(y_proba_phishing >= 0.5, 0, 1)
-    print("Default predict() matches manual 0.5 threshold?", np.array_equal(y_pred_default, y_pred_check))
-    print("F1 at threshold 0.5 (phishing-positive):", round(f1_score(y_test, y_pred_check, pos_label=POS_LABEL)*100, 2), "%")
-
-    # ---- Final metrics using the correct best threshold ----
-    y_pred_final = np.where(y_proba_phishing >= best_threshold, 0, 1)
+    # Final evaluation on untouched test data
+    y_proba_test = stack.predict_proba(X_test)[:, 1]
+    y_pred_final = (y_proba_test >= best_threshold).astype(int)
 
     acc = accuracy_score(y_test, y_pred_final)
-    prec = precision_score(y_test, y_pred_final, pos_label=POS_LABEL)
-    rec = recall_score(y_test, y_pred_final, pos_label=POS_LABEL)
-    f1 = f1_score(y_test, y_pred_final, pos_label=POS_LABEL)
-    cm = confusion_matrix(y_test, y_pred_final, labels=[0, 1])  # explicit order: [Phishing, Legitimate]
+    prec = precision_score(y_test, y_pred_final, pos_label=1)
+    rec = recall_score(y_test, y_pred_final, pos_label=1)
+    f1 = f1_score(y_test, y_pred_final, pos_label=1)
 
+    cm = confusion_matrix(y_test, y_pred_final, labels=[0, 1])
+
+    tn, fp, fn, tp = cm.ravel()
+    fpr = fp / (fp + tn)
+
+    print("\nFINAL TEST RESULTS")
+    print("Threshold:", round(best_threshold, 3))
+    print("Accuracy :", round(acc * 100, 2), "%")
+    print("Precision:", round(prec * 100, 2), "%")
+    print("Recall   :", round(rec * 100, 2), "%")
+    print("F1-score :", round(f1 * 100, 2), "%")
+    print("FPR      :", round(fpr * 100, 2), "%")
+    print("Confusion Matrix [Legitimate, Phishing]:")
+    print(cm)
     print("\n=== FINAL, CORRECTED TUNED METRICS (Phishing = positive class) ===")
     print("Threshold:", round(best_threshold, 3))
     print("Accuracy :", round(acc*100, 2), "%")
@@ -182,8 +211,8 @@ def train_stacking_verified():
     annot=True,
     fmt="d",
     cmap="Blues",
-    xticklabels=["Phishing", "Legitimate"],
-    yticklabels=["Phishing", "Legitimate"]
+    xticklabels=["Legitimate", "Phishing"],
+    yticklabels=["Legitimate", "Phishing"]
     )
 
     plt.xlabel("Predicted")
@@ -209,6 +238,23 @@ def train_stacking_verified():
     )
 
     joblib.dump(stack, model_path)
+    threshold_path = os.path.join(
+        config.MODELS_DIR,
+        "verified_threshold.json"
+    )
+
+    with open(threshold_path, "w") as f:
+        json.dump({
+            "phishing_threshold": float(best_threshold),
+            "positive_class": 1,
+            "class_mapping": {
+                "0": "legitimate",
+                "1": "phishing"
+            },
+            "selection": "validation_set"
+        }, f, indent=4)
+
+    print("Threshold saved to:", threshold_path)
 
     print("\nVerified stacking model saved to:")
     print(model_path)
@@ -288,7 +334,7 @@ def train_stacking_verified():
     # -------------------------------------------------------
     disp = ConfusionMatrixDisplay(
         confusion_matrix=cm,
-        display_labels=["Phishing","Legitimate"],
+        display_labels=["Legitimate", "Phishing"]
     )
 
     fig, ax = plt.subplots(figsize=(6, 5))

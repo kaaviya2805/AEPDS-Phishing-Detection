@@ -11,6 +11,8 @@ Outputs (saved to models/):
 import json
 import os
 
+import pandas as pd
+
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier, ExtraTreesClassifier, StackingClassifier
 from sklearn.linear_model import LogisticRegression
@@ -85,6 +87,35 @@ def main():
     t_stack = tune_threshold(proba_val_s, y_val)
     proba_test_s = stack.predict_proba(X_test)[:, POS_LABEL]
     pred_stack = (proba_test_s >= t_stack).astype(int)
+        # Export paired predictions for statistical validation
+    def hash_domain(url):
+        try:
+            value = str(url).strip()
+            if not value or value.lower() == "nan":
+                return ""
+            if "://" not in value:
+                value = "//" + value
+            domain = urlsplit(value).hostname
+            if not domain:
+                return ""
+            return hashlib.sha256(domain.lower().encode()).hexdigest()
+        except Exception:
+            return ""
+
+
+     # Export paired predictions for statistical validation
+    paired_df = pd.DataFrame({
+        "id": X_test.index.to_numpy(),
+        "y_true": y_test_arr,
+        "AEPDS_stack_prob": proba_test_s,
+        "PSO_XGB_prob": proba_test_x
+    })
+
+    paired_path = os.path.join(config.MODELS_DIR, "paired_test_predictions.csv")
+    paired_df.to_csv(paired_path, index=False)
+
+    print(f"Paired predictions saved -> {paired_path}")
+    print(f"Exported test samples: {len(paired_df)}")
 
     def metrics(y_pred):
         return {

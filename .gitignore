@@ -49,3 +49,19 @@ browser_benchmark_results.csv
 confusion_matrix_threshold_tuned.png
 shap_legit_example.png
 shap_phishing_example.png
+# AEPDS private datasets and local results
+/data/
+/results/
+
+# Ignore generated model and experiment artifacts, including nested files
+/models/**/*.joblib
+/models/**/*.pkl
+/models/**/*.pickle
+/models/**/*.csv
+/models/**/*.json
+/models/**/*.png
+/models/**/*.jpg
+/models/**/*.jpeg
+
+# Keep the models directory placeholder
+!/models/.gitkeep

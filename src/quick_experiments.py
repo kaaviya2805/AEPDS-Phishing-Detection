@@ -1,5 +1,5 @@
 """
-AMMDS - Quick experiments (runs in minutes, not hours).
+AEPDS - Quick experiments (runs in minutes, not hours).
 
 Tests four upgrade candidates against your current best model using FAST
 methods (RandomizedSearchCV, not a full 30x100 PSO search), so you get a

@@ -2,125 +2,211 @@
 
 ## Overview
 
-Adaptive Explainable Phishing Detection System (AEPDS) is a machine learning-based solution for detecting phishing websites using an ensemble learning approach combined with explainable AI techniques. The system classifies websites as phishing or legitimate and provides interpretable explanations for each prediction using SHAP and LIME.
+Adaptive Explainable Phishing Detection System (AEPDS) is a machine learning-based system designed to detect phishing websites using an ensemble learning approach and Explainable Artificial Intelligence (XAI).
 
-The project also includes a Flask REST API and a Chrome browser extension for real-time phishing detection.
+The system uses a stacking ensemble consisting of XGBoost, Random Forest, Extra Trees and Logistic Regression. It classifies URLs as legitimate or phishing and provides interpretable explanations using LIME.
 
----
+AEPDS also includes a Flask REST API and a Chrome browser extension for real-time phishing detection.
 
 ## Features
 
-- Ensemble machine learning model for phishing website detection
-- Explainable AI using SHAP and LIME
-- Flask REST API for prediction
-- Chrome browser extension for real-time analysis
-- Data preprocessing and feature engineering
-- Hyperparameter optimization
-- Threshold tuning for improved classification performance
-- Statistical evaluation and model comparison
-
----
+- Stacking ensemble for phishing website detection.
+- XGBoost, Random Forest and Extra Trees base classifiers.
+- Logistic Regression meta-classifier.
+- Explainable predictions using LIME.
+- SHAP-based feature analysis.
+- Flask REST API.
+- Chrome browser extension.
+- Data preprocessing and duplicate removal.
+- Validation-based decision threshold selection.
+- Statistical model comparison.
 
 ## Technologies Used
 
 - Python
 - Scikit-learn
 - XGBoost
-- Random Forest
-- ExtraTrees
-- Logistic Regression
-- SHAP
-- LIME
+- Pandas and NumPy
+- SHAP and LIME
 - Flask
-- Pandas
-- NumPy
 - Matplotlib
-
----
+- HTML, CSS and JavaScript
+- Chrome Extensions Manifest V3
 
 ## Project Structure
 
-```
+```text
 AEPDS-Phishing-Detection/
 │
-├── data/
-├── models/
-├── src/
+├── api/
+│   └── app.py
+│
 ├── extension/
-├── app.py
+│   ├── background.js
+│   ├── manifest.json
+│   ├── popup.html
+│   ├── popup.js
+│   └── icons/
+│
+├── src/
+│   ├── feature_extractor.py
+│   ├── train_stacking_verified.py
+│   └── ...
+│
+├── data/                  # Local dataset (not included)
+├── models/                # Local model artifacts (not included)
+├── public_release_draft/  # Selected evaluation artifacts
+│
+├── config.py
 ├── requirements.txt
 ├── README.md
 └── LICENSE
 ```
 
----
+## Machine Learning Workflow
 
-## Workflow
+1. Load the phishing website dataset.
+2. Clean the dataset and remove duplicate records.
+3. Split the dataset into training and testing partitions.
+4. Train the stacking ensemble.
+5. Select the phishing classification threshold using validation data.
+6. Evaluate the model on the held-out test set.
+7. Generate local explanations using LIME.
+8. Deploy the trained model through the Flask API.
+9. Connect the API to the Chrome extension.
 
-1. Load and preprocess the phishing dataset
-2. Train ensemble machine learning models
-3. Optimize model parameters
-4. Generate explainability using SHAP and LIME
-5. Deploy the model through a Flask API
-6. Perform real-time website detection using the Chrome extension
+## Dataset
 
----
+The project uses the UCI Phishing Websites dataset.
 
-## Explainable AI
+The dataset contains 11,055 original records and 30 input features.
 
-The prediction results are interpreted using:
+The target-label mapping used in this project is:
 
-- SHAP (SHapley Additive exPlanations)
-- LIME (Local Interpretable Model-Agnostic Explanations)
+| Label | Class |
+|---|---|
+| 0 | Legitimate |
+| 1 | Phishing |
 
-These techniques improve transparency by explaining the contribution of each feature to the model's predictions.
+The original dataset and other private data files are not included in this public repository. Download the dataset separately and place it at the location specified by `RAW_DATA_PATH` in `config.py`.
 
----
+## Model and Explainability
 
-## Browser Extension
+AEPDS uses a stacking ensemble with:
 
-The Chrome extension communicates with the Flask API to classify websites in real time and display phishing detection results to users.
+- XGBoost
+- Random Forest
+- Extra Trees
+- Logistic Regression as the meta-classifier
 
----
+LIME is used to explain individual predictions by identifying feature conditions that influence the model's local predictions.
+
+SHAP is used for feature-importance analysis.
+
+The prediction threshold is selected using validation data rather than the held-out test set.
 
 ## Installation
 
-Clone the repository
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/<YOUR_USERNAME>/AEPDS-Phishing-Detection.git
-```
-
-Move into the project directory
-
-```bash
+git clone https://github.com/kaaviya2805/AEPDS-Phishing-Detection.git
 cd AEPDS-Phishing-Detection
 ```
 
-Install dependencies
+### 2. Create a virtual environment
 
-```bash
+Windows:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\activate
+```
+
+### 3. Install dependencies
+
+```powershell
 pip install -r requirements.txt
 ```
 
-Run the Flask application
+### 4. Prepare the dataset
 
-```bash
-python app.py
+Download the UCI Phishing Websites dataset.
+
+Place the dataset at the path configured in `config.py`.
+
+### 5. Train the model
+
+Run:
+
+```powershell
+python -m src.train_stacking_verified
 ```
 
----
+This generates the trained model and validation-selected threshold files required by the API.
+
+### 6. Start the Flask API
+
+Run:
+
+```powershell
+python -m api.app
+```
+
+The API runs locally at:
+
+```text
+http://127.0.0.1:5000
+```
+
+Check the API health endpoint:
+
+```text
+http://127.0.0.1:5000/health
+```
+
+## Chrome Extension Setup
+
+1. Start the Flask API.
+2. Open Google Chrome.
+3. Navigate to `chrome://extensions/`.
+4. Enable Developer mode.
+5. Select **Load unpacked**.
+6. Choose the project's `extension` folder.
+7. Open a website and use the AEPDS extension to view its prediction.
+
+The extension requires the local Flask API to be running.
+
+## Evaluation
+
+The project includes evaluation scripts and selected experimental artifacts covering:
+
+- Classification performance.
+- Precision, recall, F1-score and accuracy.
+- False-positive rate.
+- Threshold selection.
+- Statistical model comparison.
+- Controlled localhost-based feature manipulation experiments.
+
+Experimental results should be interpreted according to their documented limitations.
+
+## Limitations
+
+- The API currently runs locally and requires a running Flask server.
+- Some website features depend on external DNS, WHOIS and webpage information.
+- Feature extraction may use fallback values when external lookups fail.
+- Controlled localhost experiments do not establish real-world adversarial attack feasibility.
+- The system is a research prototype and should not be treated as a guarantee that a website is safe.
 
 ## Future Improvements
 
-- Deep learning-based phishing detection
-- Online model updates
-- Cloud deployment
-- Mobile application support
-- Expanded browser compatibility
-
----
+- Cloud-based deployment.
+- Improved real-time feature extraction.
+- Expanded phishing datasets.
+- Online model updates.
+- Improved browser compatibility.
+- Further adversarial robustness evaluation.
 
 ## Author
 
-Kaaviya M. B.
+**Kaaviya M. B.**
