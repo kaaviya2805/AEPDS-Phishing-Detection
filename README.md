@@ -207,6 +207,9 @@ Experimental results should be interpreted according to their documented limitat
 - Improved browser compatibility.
 - Further adversarial robustness evaluation.
 
+
 ## Author
 
-**Kaaviya M. B.**
+Kaaviya M. B. 
+Gobika G  
+Nandikolla Harshith
