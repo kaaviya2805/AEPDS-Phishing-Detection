@@ -49,6 +49,7 @@ AEPDS-Phishing-Detection/
 │   └── icons/
 │
 ├── src/
+|   |__config.py
 │   ├── feature_extractor.py
 │   ├── train_stacking_verified.py
 │   └── ...
@@ -57,7 +58,7 @@ AEPDS-Phishing-Detection/
 ├── models/                # Local model artifacts (not included)
 ├── public_release_draft/  # Selected evaluation artifacts
 │
-├── config.py
+|
 ├── requirements.txt
 ├── README.md
 └── LICENSE
@@ -77,18 +78,18 @@ AEPDS-Phishing-Detection/
 
 ## Dataset
 
-The project uses the UCI Phishing Websites dataset.
+The original UCI Phishing Websites dataset contains 11,055 records and 30 input features. Its original target column (`Result`) uses -1 for phishing websites and +1 for legitimate websites.
 
-The dataset contains 11,055 original records and 30 input features.
-
-The target-label mapping used in this project is:
+During preprocessing, the labels are converted to the following binary convention:
 
 | Label | Class |
 |---|---|
 | 0 | Legitimate |
 | 1 | Phishing |
 
-The original dataset and other private data files are not included in this public repository. Download the dataset separately and place it at the location specified by `RAW_DATA_PATH` in `config.py`.
+The processed dataset is used for model training and evaluation. Exact duplicate records are removed during preprocessing.
+
+The original dataset and other private data files are not included in this public repository. Download the dataset separately and place it at the location specified by `DATA_PATH` in `src/config.py`.
 
 ## Model and Explainability
 
@@ -133,7 +134,7 @@ pip install -r requirements.txt
 
 Download the UCI Phishing Websites dataset.
 
-Place the dataset at the path configured in `config.py`.
+Place the dataset at the path specified by `DATA_PATH` in `src/config.py`.
 
 ### 5. Train the model
 
