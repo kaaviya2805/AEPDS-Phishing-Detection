@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "AEPDS: Adaptive Explainable Phishing Detection System"
+type: software
+authors:
+  - family-names: "G"
+    given-names: "Gobika"
+    affiliation: "Perunthalaivar Kamarajar Institute of Engineering and Technology, Puducherry, India"
+  - family-names: "M. B."
+    given-names: "Kaaviya"
+    affiliation: "Perunthalaivar Kamarajar Institute of Engineering and Technology, Puducherry, India"
+  - family-names: "Nandikolla"
+    given-names: "Harshith"
+    affiliation: "Perunthalaivar Kamarajar Institute of Engineering and Technology, Puducherry, India"
+  - family-names: "N"
+    given-names: "Prabakaran"
+    affiliation: "Vellore Institute of Technology, Vellore, India"
+  - family-names: "N"
+    given-names: "Karthik"
+    affiliation: "National Institute of Technology Puducherry, Karaikal, India"
+license: MIT
+repository-code: "https://github.com/kaaviya2805/AEPDS-Phishing-Detection"

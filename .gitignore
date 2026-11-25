@@ -65,3 +65,9 @@ shap_phishing_example.png
 
 # Keep the models directory placeholder
 !/models/.gitkeep
+
+# Release and private artefacts (never commit)
+/release/
+/release_*/
+/public_release_draft/
+/models/realistic_manipulation_results/

@@ -194,7 +194,7 @@ def train_stacking_verified():
     print("Precision:", round(prec*100, 2), "%")
     print("Recall   :", round(rec*100, 2), "%")
     print("F1 Score :", round(f1*100, 2), "%")
-    print("Confusion Matrix (rows/cols = [Phishing, Legitimate]):\n", cm)
+    print("Confusion Matrix (rows/cols = [Legitimate, Phishing]):\n", cm)
 
     tn, fp, fn, tp = cm.ravel()
     fpr = fp / (fp + tn)
