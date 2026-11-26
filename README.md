@@ -108,7 +108,7 @@ The dataset is distributed under the Creative Commons Attribution 4.0 (CC BY 4.0
 
 ### Live evaluation dataset
 
-A separate seven-day live collection (8-14 November 2026) was used for evaluation: 2,086 records (1,050 phishing URLs from the OpenPhish Community Feed and 1,036 legitimate websites sampled from the Tranco list), with 30 extracted features, extraction diagnostics, and the verified model's probabilities and predictions. Labels are source-derived and were not independently verified. Raw URLs, hostnames, domains and the exact Tranco rank are not published, and the live dataset is not part of this repository. It is kept privately by the authors until the licence verification for the third-party sources is complete, and is intended for release under CC BY-NC 4.0. See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for details.
+A separate seven-day live collection (8-14 November 2026) was used for evaluation: 2,086 records (1,050 phishing URLs from the OpenPhish Community Feed and 1,036 legitimate websites sampled from the Tranco list), with 30 extracted features, extraction diagnostics, and the verified model's probabilities and predictions. Labels are source-derived and were not independently verified. Raw URLs, hostnames, domains and the exact Tranco rank are not published, and the live dataset is not part of this repository. It is archived on Zenodo (DOI 10.5281/zenodo.24554156) under CC BY-NC 4.0, with restricted files that are made available on request. See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for details.
 
 ## Model and Explainability
 
@@ -216,11 +216,11 @@ Experimental results should be interpreted according to their documented limitat
 ## Reproducibility and Data Availability
 
 - **Code:** this repository, under the MIT licence.
-- **Data, trained model and results archive:** kept privately by the authors while the licences of the third-party data sources (OpenPhish Community Feed, Tranco) are verified. Editors and reviewers can request access from the corresponding author; a public Zenodo record with a DOI is planned and will be linked here. Extract the archive into a folder named `release/` in the repository root.
+- **Data, trained model and results archive:** Zenodo, DOI [10.5281/zenodo.24554156](https://doi.org/10.5281/zenodo.24554156). The files are restricted and are made available on request (use the "Request access" button on the record). Extract the archive into a folder named `release/` in the repository root.
 - **Step-by-step instructions, expected outputs and file checksums:** [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
 - **Reproducible from this repository alone:** the UCI training and statistical comparison (`python -m src.train_stacking_verified`, `python -m src.rigorous_stat_comparison`) need only the public UCI file; see section 4.5 of REPRODUCIBILITY.md.
 
-Quick check once you have the data archive (PowerShell, repository root; the archive is not public yet, see above):
+Quick check once you have the data archive (PowerShell, repository root):
 
 ```powershell
 # 1. predictions follow from the released features and model
@@ -252,7 +252,7 @@ Not everything can be re-run publicly. The live collection depended on live Open
 
 ## License
 
-The source code is released under the MIT License (see `LICENSE`). The UCI Phishing Websites dataset is licensed separately under CC BY 4.0 (see above). The live evaluation dataset is not covered by the MIT licence: it is intended for release under CC BY-NC 4.0 once the licence verification for its third-party sources is complete (see `REPRODUCIBILITY.md`).
+The source code is released under the MIT License (see `LICENSE`). The UCI Phishing Websites dataset is licensed separately under CC BY 4.0 (see above). The live evaluation dataset is not covered by the MIT licence: it is released under CC BY-NC 4.0 on Zenodo (see `REPRODUCIBILITY.md`).
 
 ## Acknowledgements and Data Sources
 

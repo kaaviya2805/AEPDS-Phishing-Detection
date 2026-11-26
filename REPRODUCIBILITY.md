@@ -3,7 +3,7 @@
 Code, data and results supporting the AEPDS phishing-website detection study (PSO-tuned XGBoost and a stacking ensemble), evaluated on the UCI Phishing Websites data and on a seven-day live collection (8-14 November 2026).
 
 - Code repository: https://github.com/kaaviya2805/AEPDS-Phishing-Detection (MIT licence)
-- Data, model and results archive: kept privately by the authors until the licence verification is complete (a public Zenodo record with a DOI is planned); editors and reviewers can request access from the corresponding author
+- Data, model and results archive (Zenodo): https://doi.org/10.5281/zenodo.24554156 (restricted files; access is granted on request)
 - Last verified in a fresh environment: 17 November 2026; the checks in sections 4.1-4.3 were repeated on 25 November 2026 after the exact Tranco rank column was removed (section 8)
 
 All commands are Windows PowerShell, run from the repository root. On Linux or macOS use forward slashes.
@@ -46,7 +46,7 @@ python -m venv .venv
 pip install -r requirements-repro.txt
 ```
 
-Obtain the data archive and extract it so that `release/MANIFEST.sha256` exists. The archive is currently kept privately by the authors (see section 9); editors and reviewers can request access from the corresponding author. Sections 4.5 and 4.6 need only this repository and the public UCI file.
+Obtain the data archive and extract it so that `release/MANIFEST.sha256` exists. The archive is on Zenodo (DOI above) with restricted files; request access through the record, and access is granted on request. Sections 4.5 and 4.6 need only this repository and the public UCI file.
 
 ## 4. Reproduction steps
 
@@ -146,7 +146,7 @@ Other experiment scripts in the project (for example `train_pso_stack.py`, `trai
 
 - **Code:** MIT License, see `LICENSE` (copyright the authors).
 - **UCI Phishing Websites dataset** (CC BY 4.0): Mohammad, R. & McCluskey, L. (2012). Phishing Websites [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C51W2X
-- **Phishing URLs:** OpenPhish Community Feed (https://www.openphish.com), accessed 8-14 November 2026. OpenPhish's published terms restrict commercial use and sharing of the data with third parties, so no URLs, hostnames or raw feed files are released: only derived features, labels and model outputs. OpenPhish Support confirmed in writing on 20 November 2026 that the URL-free derived dataset may be published and that CC BY-NC 4.0 is acceptable, on the condition that OpenPhish and the Community Feed are named as the source. The dataset will be made public once the licence verification for all its sources is complete.
+- **Phishing URLs:** OpenPhish Community Feed (https://www.openphish.com), accessed 8-14 November 2026. OpenPhish's published terms restrict commercial use and sharing of the data with third parties, so no URLs, hostnames or raw feed files are released: only derived features, labels and model outputs. OpenPhish Support confirmed in writing on 20 November 2026 that the URL-free derived dataset may be published and that CC BY-NC 4.0 is acceptable, on the condition that OpenPhish and the Community Feed are named as the source. The dataset is published on Zenodo with restricted files that are made available on request.
 - **Legitimate websites:** sampled from the Tranco list (https://tranco-list.eu; Le Pochat et al., NDSS 2019, https://arxiv.org/abs/1806.01156), stratified by rank band. The Tranco list combines data from several providers under different licences, so no domains and no exact rank values are published; Tranco is used as the sampling source only.
-- **Terms for the live evaluation dataset in `release/`:** intended release under CC BY-NC 4.0, with the OpenPhish Community Feed and Tranco credited, once the licence verification is complete. Until then the dataset is kept privately by the authors and is available to editors and reviewers on request.
-- **How to cite this package:** see `CITATION.cff`. The Zenodo DOI will be added when the data record is published.
+- **Terms for the live evaluation dataset in `release/`:** released on Zenodo under CC BY-NC 4.0, with the OpenPhish Community Feed and Tranco credited. The files are restricted and are made available on request.
+- **How to cite this package:** see `CITATION.cff`; the data archive is cited as https://doi.org/10.5281/zenodo.24554156.

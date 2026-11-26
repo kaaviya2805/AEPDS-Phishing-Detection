@@ -20,3 +20,7 @@ authors:
     affiliation: "National Institute of Technology Puducherry, Karaikal, India"
 license: MIT
 repository-code: "https://github.com/kaaviya2805/AEPDS-Phishing-Detection"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24554156
+    description: Zenodo record with the live evaluation data, trained model and results (restricted files, available on request)
