@@ -8,6 +8,18 @@ The system uses a stacking ensemble consisting of XGBoost, Random Forest, Extra 
 
 AEPDS also includes a Flask REST API and a Chrome browser extension for real-time phishing detection.
 
+## What this repository covers
+
+The repository supports three separate activities. They use different data and are described separately below.
+
+| Activity | Data | Where it is described |
+|---|---|---|
+| **1. Model development**: training, tuning and validation on the UCI Phishing Websites dataset | UCI dataset (public, CC BY 4.0) | [Dataset](#dataset), [Model and Explainability](#model-and-explainability), [Installation](#installation) |
+| **2. Live evaluation**: evaluation of the trained model on 2,086 records collected between 8 and 14 November 2026 | Live dataset on Zenodo (restricted files, available on request) | [Live evaluation](#live-evaluation) |
+| **3. Reproducibility**: reproduction of the reported live-evaluation results from the released model, features and output files | Zenodo archive, extracted into `release/` | [Reproducibility and Data Availability](#reproducibility-and-data-availability), [REPRODUCIBILITY.md](REPRODUCIBILITY.md) |
+
+The licences differ: the source code is MIT, while the data and artifacts on Zenodo are CC BY-NC 4.0, subject to the third-party permissions described under [Licences](#licences).
+
 ## Features
 
 - Stacking ensemble for phishing website detection.
@@ -65,10 +77,11 @@ AEPDS-Phishing-Detection/
 ├── requirements.txt
 ├── requirements-repro.txt     # Pinned versions used for the reproducibility package
 ├── README.md
+├── CITATION.cff
 └── LICENSE
 ```
 
-## Machine Learning Workflow
+## Machine Learning Workflow (activity 1: model development)
 
 1. Load the phishing website dataset.
 2. Clean the dataset and remove duplicate records.
@@ -108,7 +121,7 @@ The dataset is distributed under the Creative Commons Attribution 4.0 (CC BY 4.0
 
 ### Live evaluation dataset
 
-A separate seven-day live collection (8-14 November 2026) was used for evaluation: 2,086 records (1,050 phishing URLs from the OpenPhish Community Feed and 1,036 legitimate websites sampled from the Tranco list), with 30 extracted features, extraction diagnostics, and the verified model's probabilities and predictions. Labels are source-derived and were not independently verified. Raw URLs, hostnames, domains and the exact Tranco rank are not published, and the live dataset is not part of this repository. It is archived on Zenodo (DOI 10.5281/zenodo.24554156) under CC BY-NC 4.0, with restricted files that are made available on request. See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for details.
+The seven-day live collection (8-14 November 2026) is described in [Live evaluation](#live-evaluation). It is not part of this repository: it is archived on Zenodo, DOI [10.5281/zenodo.24554156](https://doi.org/10.5281/zenodo.24554156), with restricted files that are available on request. It contains no URLs, hostnames, domains or Tranco rank values.
 
 ## Model and Explainability
 
@@ -213,22 +226,43 @@ The project includes evaluation scripts and selected experimental artifacts cove
 
 Experimental results should be interpreted according to their documented limitations.
 
+## Live evaluation
+
+Activity 2 evaluates the trained model, which is fixed and not tuned on the live data, on pages collected live between 8 and 14 November 2026.
+
+**Collection** (`src/collect_live_dataset.py`; it cannot be re-run, because it depended on live feeds)
+
+- Each day, 150 phishing URLs were drawn at random (fixed seed) from the OpenPhish Community Feed and 148 legitimate websites were sampled from the Tranco list (37 from each of four rank bands: 1-1,000; 1,001-10,000; 10,001-100,000; 100,001-1,000,000). That gives 298 records per day and 2,086 in total (1,050 phishing, 1,036 legitimate).
+- For every URL the 30 features were extracted live with `src/feature_extractor.py` (extractor version v2), together with diagnostics such as whether the page was alive, the HTTP status and redirects. Five features are constant placeholders, and lookup failures use documented fallback values.
+- Day 7 (14 November) comes from a corrected re-collection after a bug in the probes of the first attempt (see [REPRODUCIBILITY.md](REPRODUCIBILITY.md)).
+- Labels come from the source (OpenPhish = phishing, Tranco = legitimate) and were not independently verified.
+
+**Model and decision rule**
+
+- The verified stacking ensemble (`models/stacking_model_verified.joblib`, trained on the UCI data only) with the validation-selected threshold 0.254. A record is predicted as phishing if its probability is >= 0.254.
+
+**Evaluation** (`src/public_live_analysis.py`, `src/reproduce_live_results.py`)
+
+- Recall (the share of phishing records detected) and false-positive rate (the share of legitimate records flagged), with 95% Wilson intervals, overall and by collection day, split, page alive, HTTP status class, scheme and redirects.
+- Two bases are reported: all 2,086 records, and a unique-URL basis in which 58 repeated legitimate URLs are counted once (1,050 phishing, 978 legitimate).
+- Daily samples are not independent (shared phishing campaigns and hosting domains). The release also marks a hostname-grouped train/test split (1,669 / 417 records), which the tables report separately.
+
+**Reported results** (threshold 0.254): overall recall 0.635 (667 of 1,050 phishing records; 95% CI 0.606-0.664) on both bases; false-positive rate 0.023 on all records and 0.025 on unique URLs. Recall is 0.922 on phishing pages that were no longer alive and 0.398 on pages that were alive.
+
 ## Reproducibility and Data Availability
 
 - **Code:** this repository, under the MIT licence.
-- **Data, trained model and results archive:** Zenodo, DOI [10.5281/zenodo.24554156](https://doi.org/10.5281/zenodo.24554156). The files are restricted and are made available on request (use the "Request access" button on the record). Extract the archive into a folder named `release/` in the repository root.
+- **Data, trained model and results archive:** Zenodo, DOI [10.5281/zenodo.24554156](https://doi.org/10.5281/zenodo.24554156). The files are restricted because of the licensing conditions of the underlying data sources (OpenPhish Community Feed, Tranco). They are available for non-commercial research on request: use the "Request access" button on the Zenodo record. Extract the archive into a folder named `release/` in the repository root.
 - **Step-by-step instructions, expected outputs and file checksums:** [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
-- **Reproducible from this repository alone:** the UCI training and statistical comparison (`python -m src.train_stacking_verified`, `python -m src.rigorous_stat_comparison`) need only the public UCI file; see section 4.5 of REPRODUCIBILITY.md.
+- **Reproducible from this repository alone:** the UCI training and statistical comparison (`python -m src.train_stacking_verified`, `python -m src.rigorous_stat_comparison`) need only the public UCI file; see section 7 of REPRODUCIBILITY.md.
 
-Quick check once you have the data archive (PowerShell, repository root):
+With the archive extracted into `release/` (PowerShell, repository root), one command loads the released model, recomputes the probabilities and predictions for all 2,086 records, recalculates recall and false-positive rate, and checks them against the archived tables:
 
 ```powershell
-# 1. predictions follow from the released features and model
-python -c "import joblib,pandas as pd,numpy as np; from src import config; m=joblib.load('release/models/stacking_model_verified.joblib'); d=pd.read_csv('release/data/live_dataset.csv'); p=m.predict_proba(d[config.ALL_FEATURES])[:,1]; print('max abs diff:', float(np.abs(p-d.aepds_prob_phishing).max())); print('mismatches at 0.254:', int(((p>=0.254).astype(int)!=d.aepds_pred).sum()))"
-
-# 2. live evaluation tables from the public dataset
-python src\public_live_analysis.py --csv release\data\live_dataset.csv --out results_check
+python -m src.reproduce_live_results --release release
 ```
+
+It prints PASS or FAIL for each check. The individual steps (loading the model, reproducing predictions, calculating the metrics and verifying them) are explained in [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
 
 Not everything can be re-run publicly. The live collection depended on live OpenPhish and Tranco data at the time and cannot be repeated, and the scripts that build the release from the private URL archives need raw URLs and a private key that are not published. They are included for transparency; their outputs are in the archive.
 
@@ -250,9 +284,17 @@ Not everything can be re-run publicly. The live collection depended on live Open
 - Improved browser compatibility.
 - Further adversarial robustness evaluation.
 
-## License
+## Licences
 
-The source code is released under the MIT License (see `LICENSE`). The UCI Phishing Websites dataset is licensed separately under CC BY 4.0 (see above). The live evaluation dataset is not covered by the MIT licence: it is released under CC BY-NC 4.0 on Zenodo (see `REPRODUCIBILITY.md`).
+| Material | Licence |
+|---|---|
+| Source code in this repository | MIT (see `LICENSE`) |
+| Live evaluation dataset, trained model and result files on Zenodo | CC BY-NC 4.0, subject to the third-party data permissions and restrictions below |
+| UCI Phishing Websites dataset | CC BY 4.0 (Mohammad & McCluskey, 2012); not redistributed here |
+
+The MIT licence covers the source code only. It does not cover the dataset or the other artifacts on Zenodo.
+
+The Zenodo archive contains no URLs, hostnames, domains or Tranco rank values: only features, labels and model outputs derived from them. The CC BY-NC 4.0 licence applies to the authors' compiled features, labels and model outputs and does not grant any rights in OpenPhish or Tranco material. OpenPhish confirmed in writing (20 November 2026) that the URL-free derived data may be published, and that CC BY-NC 4.0 is acceptable with OpenPhish and the Community Feed named as the source. Tranco is used only as a sampling source and is cited. See `REPRODUCIBILITY.md` for details.
 
 ## Acknowledgements and Data Sources
 
