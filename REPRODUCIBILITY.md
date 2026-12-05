@@ -155,7 +155,7 @@ python -m src.train --quick     # smoke test
 python -m src.train             # full search, 30 particles x 100 iterations
 ```
 
-The fixed hyper-parameters used by the scripts above (learning rate 0.084, max depth 10, 329 trees) are the stored result of this search.
+The fixed hyper-parameters used by the scripts above (learning rate 0.084, max depth 10, 329 trees) are the values reported in the paper. No log of the original search run is included in the release, and re-running the search gives different settings of similar cross-validated F1 (about 0.953 to 0.958). The other XGBoost parameters are library defaults.
 
 ## 8. Live dataset notes
 
