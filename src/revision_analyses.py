@@ -226,7 +226,39 @@ def holm_adjust(p):
     return adj
 
 
+def cv_report(t, folds, models):
+    """Corrected tests from a table of fold scores (columns = models)."""
+    print("\nF1 per model (mean +- SD over", len(t), "folds):")
+    for name in models:
+        print(f"  {name:14s} {100 * t[name].mean():.2f} +- {100 * t[name].std(ddof=1):.2f}")
+    pairs = [("aepds_stack", b) for b in models if b != "aepds_stack"] + [("pso_xgb", "default_xgb")]
+    if "pso_xgb_sec3" in models:
+        pairs += [("pso_xgb_sec3", "default_xgb"), ("aepds_stack", "pso_xgb_sec3")]
+    pairs = list(dict.fromkeys(pairs))
+    res = []
+    for x, b in pairs:
+        r = nb_stats(t[b], t[x], 1.0 / folds)   # test fraction of each fold = 1/folds
+        r["comparison"] = f"{x} - {b}"
+        res.append(r)
+    out = pd.DataFrame(res)
+    out["p_corrected_holm"] = holm_adjust(out["p_corrected"])
+    out = out[["comparison", "n_scores", "mean_diff", "ci_low", "ci_high", "cohens_dz", "t_corrected", "p_corrected",
+               "p_corrected_holm", "p_naive", "p_wilcoxon"]]
+    print()
+    show(out, 4)
+    save(out, "cv_corrected_tests.csv")
+    print(f"\nCorrected resampled t-test (Nadeau & Bengio): variance factor 1/{len(t)} + {1.0 / folds / (1 - 1.0 / folds):.4f} "
+          f"(= n_test/n_train for {folds}-fold CV), {len(t) - 1} degrees of freedom; Holm over {len(out)} comparisons."
+          "\nReport p_corrected_holm and the CI; p_naive and p_wilcoxon are the uncorrected tests (exploratory).")
+
+
 def cv(a):
+    path = os.path.join(OUT, "cv_fold_scores.csv")
+    if a.from_scores:
+        t = pd.read_csv(a.from_scores)
+        models = [c for c in t.columns if c not in ("repeat", "fold")]
+        print("recomputing the tests from", a.from_scores, "| models:", models)
+        return cv_report(t, a.folds, models)
     from sklearn.base import clone
     from sklearn.ensemble import RandomForestClassifier
     from sklearn.metrics import f1_score
@@ -248,10 +280,14 @@ def cv(a):
         "random_forest": lambda: RandomForestClassifier(n_estimators=100, random_state=SEED, n_jobs=-1),
         "aepds_stack": lambda: clone(st),
     }
+    if a.paper_params_json:
+        import json
+        bp = json.load(open(a.paper_params_json))["best_params"]
+        models["pso_xgb_sec3"] = lambda: XGBClassifier(**bp, eval_metric="logloss", random_state=SEED, n_jobs=-1)
+        print("extra model 'pso_xgb_sec3' (settings described in manuscript Section 3):", bp)
     rskf = RepeatedStratifiedKFold(n_splits=a.folds, n_repeats=a.repeats, random_state=SEED)
     rows, total = [], a.folds * a.repeats
     os.makedirs(OUT, exist_ok=True)
-    path = os.path.join(OUT, "cv_fold_scores.csv")
     for i, (tr, te) in enumerate(rskf.split(X, y)):
         r = dict(repeat=i // a.folds + 1, fold=i % a.folds + 1)
         for name, make in models.items():
@@ -260,24 +296,8 @@ def cv(a):
         rows.append(r)
         pd.DataFrame(rows).to_csv(path, index=False)
         print(f"  fold {i + 1}/{total} done", {k: round(v, 4) for k, v in r.items() if k not in ("repeat", "fold")}, flush=True)
-    t = pd.DataFrame(rows)
-    print("\nF1 per model (mean +- SD over", total, "folds):")
-    for name in models:
-        print(f"  {name:14s} {100 * t[name].mean():.2f} +- {100 * t[name].std(ddof=1):.2f}")
-    res = []
-    for b in [m for m in models if m != "aepds_stack"]:
-        r = nb_stats(t[b], t["aepds_stack"], 1 / (a.folds - 1))
-        r["comparison"] = f"aepds_stack - {b}"
-        res.append(r)
-    out = pd.DataFrame(res)
-    out["p_corrected_holm"] = holm_adjust(out["p_corrected"])
-    out = out[["comparison", "n_scores", "mean_diff", "ci_low", "ci_high", "cohens_dz", "t_corrected", "p_corrected",
-               "p_corrected_holm", "p_naive", "p_wilcoxon"]]
-    print()
-    show(out, 4)
-    save(out, "cv_corrected_tests.csv")
-    print(f"\nFold scores saved in {path}. Test fraction per fold = 1/{a.folds - 1} of the data (Nadeau & Bengio). "
-          "\nReport p_corrected_holm and the CI; p_naive and p_wilcoxon are the uncorrected tests (exploratory).")
+    cv_report(pd.DataFrame(rows), a.folds, list(models))
+    print(f"Fold scores saved in {path}.")
 
 
 # ---------------------------------------------------------------- C4
@@ -420,6 +440,9 @@ def main():
         if n == "cv":
             p.add_argument("--folds", type=int, default=10)
             p.add_argument("--repeats", type=int, default=3)
+            p.add_argument("--from-scores", default=None, help="skip training; recompute the tests from a saved cv_fold_scores.csv")
+            p.add_argument("--paper-params-json", default=None,
+                           help="PSO history json whose best_params are also evaluated (e.g. models/pso_history.json)")
         if n == "cvtest":
             p.add_argument("--csv", required=True)
             p.add_argument("--a", required=True)
