@@ -135,7 +135,7 @@ The paired statistical comparison on the UCI held-out test set can be verified i
 python src\paired_stats.py --csv release\results\paired_test_predictions.csv --reference PSO_XGB --threshold AEPDS_stack=0.254 --threshold PSO_XGB=0.202 --n-boot 10000 --seed 42 --out results_check\paired_stats_rerun
 ```
 
-Expected (AEPDS stacking vs PSO-XGBoost): exact two-sided McNemar p = 0.8388 with b = 11 (reference correct, stacking wrong) and c = 13 (reference wrong, stacking correct). The paired bootstrap gives a recall difference of -1.16 points (95% CI about -2.20 to -0.31) and a precision difference of +1.30 points, so the comparison is a precision/recall trade-off rather than an overall improvement. Resampling is by row because the `domain` column is empty for the UCI data.
+Expected (AEPDS stacking vs PSO-XGBoost): exact two-sided McNemar p = 0.8388 with, in the script output, b = 11 (reference PSO-XGBoost correct, stacking wrong) and c = 13 (reference wrong, stacking correct). The manuscript uses the opposite order: b = 13 (AEPDS correct, PSO-XGBoost wrong) and c = 11; the p-value is symmetric, so it is unchanged. The paired bootstrap gives a recall difference of -1.16 points (95% CI about -2.20 to -0.31) and a precision difference of +1.30 points, so the comparison is a precision/recall trade-off rather than an overall improvement. Resampling is by row because the `domain` column is empty for the UCI data.
 
 ## 7. Model development on the UCI dataset (activity 1; retrains the models)
 
